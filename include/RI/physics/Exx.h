@@ -5,8 +5,6 @@
 
 #pragma once
 
-#define LIBRI_HAS_FIXED_EXX_BLOCKS 1
-
 #include "Exx_Post_2D.h"
 #include "../global/Global_Func-2.h"
 #include "../global/Tensor.h"
@@ -36,11 +34,6 @@ public:
 		const std::map<TA,Tatom_pos> &atoms_pos_in,
 		const std::array<Tatom_pos,Ndim> &latvec_in,
 		const std::array<Tcell,Ndim> &period_in);
-
-	// Optional for CPU_fine_grained_lock. Set the same positive block count
-	// on all ranks after set_parallel and before distributing any tensors.
-	// The group count, not the number of MPI ranks, defines Hs summation.
-	void set_fixed_Hs_blocks(const std::size_t blocks);
 
 	void set_symmetry(
 		const bool flag_symmetry,
@@ -133,11 +126,6 @@ public:
 	std::map<TA,Tatom_pos> atoms_pos;
 	std::array<Tatom_pos,Ndim> latvec;
 	std::array<Tcell,Ndim> period;
-
-private:
-	std::size_t fixed_Hs_blocks = 0;
-	std::map<TAC,std::size_t> Hs_block_index;
-	void cal_Hs_blocks(const std::vector<Label::ab_ab> &labels);
 };
 
 }
